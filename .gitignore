@@ -1,0 +1,26 @@
+# ===== Sensitive =====
+openclaw.json
+openclaw.json.backup*
+
+# ===== Temp files =====
+*.png
+*.ps1
+*.cjs
+*.mjs
+*.py
+!scripts/*.py
+*.state.json
+*.state.json.tmp
+*.log
+*.jsonl
+package.json
+package-lock.json
+
+# ===== Session logs =====
+session-logs/
+
+# ===== Local stuff =====
+node_modules/
+__pycache__/
+
+# ===== END =====

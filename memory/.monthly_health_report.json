@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-07-14T20:41:18.993720",
+  "vector_db": {
+    "total": 50,
+    "type_distribution": {
+      "failure": 2,
+      "decision": 10,
+      "skill": 21,
+      "learning": 12,
+      "event": 5
+    },
+    "date_distribution": {
+      "2026-07-11": 10,
+      "2026-07-12": 1,
+      "2026-07-13": 3,
+      "2026-07-14": 36
+    }
+  },
+  "session_logs": {
+    "total_files": 23,
+    "last_7d": 23,
+    "last_30d": 23,
+    "avg_size_kb": 1.3325832201086956
+  },
+  "cron_tasks": {
+    "coverage": "{'check_time': '2026-07-14T20:40:17.019460', 'session_logs': {'today': '2026-07-14', 'today_logs_count': 6, 'total_logs': 23, 'today_files': ['.logger_state.json', 'agent_main_main_20260714_0824.md', 'agent_main_main_20260714_0842.md', 'agent_main_main_20260714_1716.md', 'agent_main_main_20260714_1850.md', 'agent_main_main_20260714_1952.md']}, 'vector_db': {'date': '2026-07-14', 'today_new_entries': 36, 'total': 50}, 'alerts': []}"
+  },
+  "trends": {
+    "daily_new_entries": {
+      "2026-07-11": 10,
+      "2026-07-12": 1,
+      "2026-07-13": 3,
+      "2026-07-14": 36
+    },
+    "trend": "up",
+    "max_day": [
+      "2026-07-14",
+      36
+    ]
+  },
+  "score": 100,
+  "issues": []
+}

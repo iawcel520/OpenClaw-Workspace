@@ -1,0 +1,183 @@
+# C1: 记忆关系图谱构建任务
+
+共分析 30 条记忆，请识别条目间的语义关系。
+
+## 关系类型定义
+- **causal**（因果）: A导致了B，或B是A的结果
+- **supplementary**（补充）: A和B描述同一事物的不同方面
+- **contradictory**（矛盾）: A和B存在冲突或对立
+- **sequential**（顺序）: A和B是同一段时间线的前后步骤
+- **related**（相关）: A和B有明确关联但不属于以上类型
+
+## 任务
+1. 通读所有记忆条目
+2. 找出存在上述关系的条目对
+3. 为每对关系标注类型和简要说明
+4. 输出关系图谱
+
+## 输出格式（严格遵循）
+```json
+{
+  "relations": [
+    {"from": "条目ID", "to": "条目ID", "type": "causal|supplementary|contradictory|sequential|related", "reason": "简要说明"}
+  ]
+}
+```
+
+## 记忆数据
+
+[ed1c101e84e0] 2026-07-14 skill/browser-automation/performance:
+  浏览器自动化加载提速方法：navigate 时用 blockResources 拦截图片、媒体、广告、字体。
+适用场景：只看文字/按钮/填表。不适用：需要看图/看视频/截图对比。
+能显著减少页面加载等待时间。
+
+[6c91da74867f] 2026-07-13 decision/监控策略-心跳告警分级:
+  2026-07-13 心跳告警策略更新决定：放弃之前所有组件统一的连续两次失败规则。向量DB改为核心组件一次异常立即告警（影响所有记忆搜索）。嵌入API/session-logs保留连续两次。新增重启检测机制：心跳时对比系统boot time，重启后首次心跳任何异常都立即通知，避免第一次失败被连续两
+
+[66a0fdc7c4e0] 2026-07-11 decision/architecture:
+  MEMORY.md定位：只存记忆系统运行规则，设为只读，不存储具体记忆事件。具体事件存到：日常记录→memory/YYYY-MM-DD.md，精华→向量库，会话日志→sessions/*.jsonl。此决策避免MEMORY.md膨胀和混乱。
+
+[0e6f0d3870ee] 2026-07-11 learning/:
+  用户要求：以后每个项目必须建立三个核心文件： | 1. **RULES.md** — 项目规则（技术栈、规范、红线） | 2. **DATA.md** — 项目数据（外部服务、数据结构、配置项） | 3. **FAILURES.md** — 失败记录（踩坑日志） | RULES.md 分三层：需求目
+
+[b212e5d9a7d8] 2026-07-14 decision/browser-automation/tool-install-policy:
+  浏览器自动化工具安装原则：优先用原生命令组合（blockResources、slowly、headless）解决问题；遇到具体难以解决的性能问题再尝试安装额外工具。不要为"可能有用"乱装工具，每个额外组件都是潜在故障源。
+
+[c68cd14ee700] 2026-07-14 event/maintenance:
+  2026-07-14 向量 DB 自愈：心跳检测向量 DB 失败后自动重启 OpenClawVectorDB 任务并复检，恢复成功静默通知，仍失败才告警人工。长耗时命令模板 scripts/longcmd.py 落地。
+
+[b935e48fd9c0] 2026-07-14 skill/browser-automation/checklist:
+  浏览器自动化任务开始前的自检清单：
+1. 需要看图/视频吗？（决定能不能拦截）
+2. 需要看窗口吗？（决定 headless）
+3. 有可以合并的操作吗？（减少 snapshot）
+4. 旧 tab 关了吗？（防进程堆积）
+5. 目标网站风控高吗？（检查登录态）
+
+[0a8251cd3858] 2026-07-14 event/system_audit:
+  记忆系统全面体检（2026-07-14）：发现9个问题并全部修复。P0: session-auto-logger并发写入(appendFile→appendFileSync)+状态持久化(STATE_FILE JSON)，unified-review不加session-logs扫描。P1: 向量库A
+
+[5c72c5b447f0] 2026-07-11 decision/architecture:
+  三层记忆搜索优先级决策：1) 原生记忆自动搜索（系统级，最优先，无条件信任）→ 2) 私有向量库主动搜索（原生无结果时调用API）→ 3) 网络搜索（本地均无结果时）。此决策否决了之前把所有日志都同步到向量库的方案。
+
+[a42926c0aa22] 2026-07-11 skill/understanding:
+  OpenClaw原生记忆系统：Builtin SQLite引擎，混合搜索(BM25+BGE向量768d)。索引MEMORY.md+memory/*.md+sessions/*.jsonl。自动触发无需手动调用。持久化在agent/openclaw-agent.sqlite中，重启不丢。配置路径age
+
+[22100363794d] 2026-07-14 decision/cost-reference:
+  OpenClaw 成本参考。
+
+| 方案 | 月费 |
+|------|------|
+| DeepSeek API | 5-30 元 |
+| Kimi API | 10-50 元 |
+| ChatPlus $20/月（对比节省 73%-96%）|
+
+[4f9d98df1893] 2026-07-14 learning/providers:
+  支持的 AI 提供商（50+）。
+
+国内：DeepSeek、阿里百炼、火山引擎（豆包）、智谱（Z.AI/GLM）、Moonshot（Kimi）、Ollama 本地、LM Studio。
+国际：Anthropic Claude、OpenAI GPT、Google Gemini、vLLM、SGLang。
+
+[bd32703c82b1] 2026-07-11 learning/:
+  当前值：未配置（走内置内存） | 用途：选择用哪个记忆插件的后端 | 可选值：`memory-core`（默认）、`memory-lancedb`、`"none"`（关闭） | 相关文档：docs/gateway/configuration-reference.md
+
+[db67f21471be] 2026-07-14 skill/gateway-ops:
+  Gateway 运维命令集。
+
+- openclaw gateway / --port / --verbose / --force
+- openclaw gateway status / --deep（系统级扫描）
+- openclaw logs --follow（实时日志）
+- openclaw 
+
+[31e7cc384f0c] 2026-07-13 decision/plugin-design:
+  enclaw.plugin.json 补上 contracts.tools=[project_switch]
+4. 重启 Gateway 生效
+
+## 关键决策
+- 意图检测不放插件层（插件不该理解对话内容）
+- 项目清单不归 MEMORY.md 管（归 scanner.js 运行时发现）
+- 助手
+
+[62557c6a8ee7] 2026-07-14 event/maintenance:
+  2026-07-14 向量库元数据规范修正：METADATA_SPEC.md 补全 timestamp / chunk / chunks_total 字段，与实际存储结构对齐。
+
+[64cb02fee756] 2026-07-14 event/skill-share:
+  2026-07-14 编码/协作规范落地：退出码统一（0/1/2/124）、Skill 模块化拆分规范、Claude Code 长命令模式复用模板。
+
+[72b4198f9d20] 2026-07-13 decision/plugin-design:
+  project-rules-engine 插件改进 2026-07-13
+
+## 问题
+原插件 auto-bind 逻辑：只要 workspace 下有一个含 RULES.md 的目录，每轮对话自动注入，无法释放。
+
+## 用户需求
+1. 能加载也能释放
+2. 尽量自动（意图驱动），手动切换也可以
+
+
+[5042e71192e7] 2026-07-14 learning/community:
+  OpenClaw 社区发现。
+
+- Gateway 健康检查日志深度解读（liveness vs readiness 分离、jq 分析技巧）
+- Auto-Updater Skill：自动更新 OpenClaw
+- Skill Vetter：Skill 质量检查工具
+- Multi Search E
+
+[5bd6b06f4e0e] 2026-07-14 learning/secrets:
+  密钥管理（SecretRef）。
+
+结构：{ source: env|file|exec, provider: default, id }。运行时用 oc-sent-v1-... 哨兵值占位符替代明文，出站前替换回真实值。禁用哨兵：OPENCLAW_SECRET_SENTINELS=off。审计：o
+
+[84a0c92348c8] 2026-07-14 skill/browser-automation/scripting:
+  浏览器自动化固定流程脚本化：重复操作（登录、填表、发布）写成脚本缓存，逻辑判断交给AI，页面交互复用脚本。能减少AI重复解析DOM的Token消耗。
+
+[23c66c4a5b9f] 2026-07-11 skill/infrastructure:
+  私有向量数据库架构：ChromaDB持久化 + BAAI/bge-base-en-v1.5本地嵌入(768维)。API运行在http://127.0.0.1:8989。存储路径workspace/vector-db/。元数据分类type字段：learning/failure/skill/event/
+
+[007600c568ae] 2026-07-14 learning/tool-config:
+  工具配置 profiles（Gateway config-tools）。
+
+预设方案：minimal(仅 session_status) / coding(fs+runtime+web+sessions+memory+cron+goal+skill_workshop) / messaging(消息+
+
+[4e35a80eb837] 2026-07-14 skill/browser-automation/anti-ban:
+  浏览器自动化防封禁最佳实践：
+1.每次act之间随机延迟800ms~2000ms模拟真人节奏；
+2.翻页间隔≥3秒避免高频刷屏；
+3.敏感信息(身份证/银行卡)不要明文发模型，用本地变量预存；
+4.遵守robots.txt，不恶意批量注册/抢购。
+
+[c1bcbb24bf60] 2026-07-14 skill/loading-priority:
+  Skills 加载优先级（从高到低）。
+
+1. 工作区 Skills：<workspace>/skills
+2. 项目智能体 Skills：<workspace>/.agents/skills
+3. 个人智能体 Skills：~/.agents/skills
+4. 托管控 Skills：~/.ope
+
+[799f697f85a3] 2026-07-14 learning/plugin-ecosystem:
+  OpenClaw 插件生态。
+
+- 核心保持精简，新能力优先通过 ClawHub 发布为插件
+- Code plugins：运行时深度扩展
+- Bundle-style plugins：打包稳定外部能力（skills, MCP servers）
+- MCP 同时作为 server 和 runtime
+
+[3f8b946c000f] 2026-07-11 learning/:
+  **目标：** 我管编排 → doubao.js 生成章节 → fanqie.js 发布到番茄 | **技术栈：** Node.js + Playwright + Chrome CDP | **状态：** 架子已搭好，脚本待写，账号待登录 | **Skill：** 建立了 `project-scaf
+
+[7232668d599d] 2026-07-14 skill/browser-automation/scenario-escalation:
+  浏览器自动化场景递进策略：先简后繁。
+单页面填表：profile=user+资源拦截+合并操作。
+多页面并行：加hook控制并发数，及时销毁tab。
+高风控高反爬：headless+slowly真人模拟，换IP/人工介入过验证码。
+反爬不是纯技术能解决的，遇到验证码别硬搞，喊真人过。
+
+[9cce732f60cc] 2026-07-11 failure/workflow:
+  两套记忆系统各有独立用途：原生记忆自动处理会话日志和日常记忆（被动搜索），私有向量库只存储精华内容如学习资料、失败经验、技能索引、特殊事件和重要决策（主动搜索）。搜索优先级：先原生记忆 → 再向量库 → 最后上网搜。核心原则：先问清楚用户需求再动手，不要自作主张一股脑全塞进向量库。
+
+[422ac141d8de] 2026-07-14 learning/architecture:
+  OpenClaw GitHub 源码架构分析。
+
+- Local-first Gateway 单一控制平面（sessions/channels/tools/events）
+- 23+ 通道支持（含 QQ、飞书、钉钉、企业微信等国内平台）
+- 多 agent 路由（可按 channel/account

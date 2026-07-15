@@ -1,0 +1,128 @@
+{
+  "test_time": "2026-07-14T20:40:44.632775",
+  "sample_size": 20,
+  "hits": 20,
+  "hit_rate": 1.0,
+  "details": [
+    {
+      "query": "PowerShell 引号 编码 UTF-8 乱码",
+      "hit": true,
+      "score": 0.6431704163551331,
+      "verdict": "优秀命中"
+    },
+    {
+      "query": "子代理 sessions_spawn 架构师模式",
+      "hit": true,
+      "score": 0.7089530825614929,
+      "verdict": "优秀命中"
+    },
+    {
+      "query": "技能索引 skill INDEX 自动维护",
+      "hit": true,
+      "score": 0.7890074253082275,
+      "verdict": "优秀命中"
+    },
+    {
+      "query": "每日复盘 daily_review 精华提取",
+      "hit": true,
+      "score": 0.8163760304450989,
+      "verdict": "优秀命中"
+    },
+    {
+      "query": "浏览器 profile user 登录态保持",
+      "hit": true,
+      "score": 0.7857751846313477,
+      "verdict": "优秀命中"
+    },
+    {
+      "query": "session-logs 会话日志 自动化",
+      "hit": true,
+      "score": 0.7961380481719971,
+      "verdict": "优秀命中"
+    },
+    {
+      "query": "心跳检查 向量DB健康 自愈重启",
+      "hit": true,
+      "score": 0.8069974780082703,
+      "verdict": "优秀命中"
+    },
+    {
+      "query": "unified-review 统一复盘 每日扫描",
+      "hit": true,
+      "score": 0.8162826895713806,
+      "verdict": "优秀命中"
+    },
+    {
+      "query": "vector-db.py ChromaDB server",
+      "hit": true,
+      "score": 0.7611031532287598,
+      "verdict": "优秀命中"
+    },
+    {
+      "query": "memory-maintenance 去重 质量校验",
+      "hit": true,
+      "score": 0.7674374580383301,
+      "verdict": "优秀命中"
+    },
+    {
+      "query": "memory_search 原生搜索 自动索引",
+      "hit": true,
+      "score": 0.8366490602493286,
+      "verdict": "优秀命中"
+    },
+    {
+      "query": "番茄草稿箱 豆包浏览器 启动脚本",
+      "hit": true,
+      "score": 0.7594205141067505,
+      "verdict": "优秀命中"
+    },
+    {
+      "query": "记忆系统体检 session-auto-logger 修复",
+      "hit": true,
+      "score": 0.8558292388916016,
+      "verdict": "优秀命中"
+    },
+    {
+      "query": "project-rules-engine 上下文精简",
+      "hit": true,
+      "score": 0.8612255454063416,
+      "verdict": "优秀命中"
+    },
+    {
+      "query": "向量库 metadata type subtype source date",
+      "hit": true,
+      "score": 0.7481014728546143,
+      "verdict": "优秀命中"
+    },
+    {
+      "query": "OpenClaw Windows任务 开机启动顺序",
+      "hit": true,
+      "score": 0.8202488422393799,
+      "verdict": "优秀命中"
+    },
+    {
+      "query": "BGE embedding 768维 向量数据库",
+      "hit": true,
+      "score": 0.7281264066696167,
+      "verdict": "优秀命中"
+    },
+    {
+      "query": "CODING_RULES 编码规则 脚本规范",
+      "hit": true,
+      "score": 0.7456609010696411,
+      "verdict": "优秀命中"
+    },
+    {
+      "query": "向量库 ChromaDB API 格式 hits results",
+      "hit": true,
+      "score": 0.7917975187301636,
+      "verdict": "优秀命中"
+    },
+    {
+      "query": "向量库分类 learning failure event skill decision",
+      "hit": true,
+      "score": 0.6747438907623291,
+      "verdict": "优秀命中"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "date": "2026-07-14",
+  "generated_at": "2026-07-15T00:50:40.058662",
+  "stats": {
+    "daily_events": 1,
+    "session_logs": 0,
+    "event_files": 19
+  },
+  "daily_events": [
+    {
+      "title": "记忆系统全面体检与9项修复",
+      "details": [
+        "**时间：** 18:50 ~ 19:30",
+        "**结果：** ✅ 全部完成",
+        "### 体检发现",
+        "| # | 问题 | 严重度 | 修复 |",
+        "|---|------|--------|------|",
+        "| 1 | session-auto-logger 并发写入 + 状态丢失 | 🔴 P0 | appendFile → appendFileSync；状态持久化到 JSON |",
+        "| 2 | unified-review 不复 scan session-logs | 🔴 P0 | 定时任务 prompt 加 Step 1.5 |",
+        "| 3 | 向量库 API 文档格式不匹配（ids/metadatas → hits） | 🟡 P1 | TOOLS.md 更新格式 + 示例 |",
+        "| 4 | Longcmd.py 在 Windows 不可用（bash -c） | 🟡 P1 | 检测 os.name，Windows 用 cmd /c |",
+        "| 5 | 2026-07-14.md 当日日志未生成 | 🟡 P1 | 手动创建 |",
+        "| 6 | AGENTS.md 缺少向量库搜索指引 | 🟠 P2 | 加入搜索优先级说明 |",
+        "| 7 | CODING_RULES.md 混入 Skill 规范 | 🟠 P2 | 拆分移除 |",
+        "| 8 | memory-maintenance 从未执行 | 🟠 P2 | 手动首次执行，结果 50 docs 无重复 |",
+        "| 9 | 心跳脚本 $ErrorActionPreference 冲突 | 🟠 P2 | Stop → Continue |",
+        "### 具体修复内容",
+        "#### session-auto-logger 插件",
+        "- `fs.promises.appendFile` → `appendFileSync`（消除并发 append 竞争）",
+        "- 新增 `STATE_FILE()` 和 `persistState()/restoreState()`（插件热重载后不丢状态）",
+        "- 热重载恢复后打印日志 `[session-auto-logger] restored N active logs`",
+        "- 所有 `await append(` 改为 `append(`",
+        "- 导入来源从 `fs/promises` 切换到 `node:fs` 同步 API",
+        "#### unified-review 定时任务",
+        "- 新增 **Step 1.5 — 扫描 Session Logs**",
+        "- 检查 `memory/session-logs/` 目录，提取会话时间/主题/工具/决策",
+        "- 状态文件增加 `session_logs_scanned` 字段",
+        "#### TOOLS.md",
+        "- 新增 **ChromaDB v0.4+ 返回格式** 说明（`{query, hits, total}`）",
+        "- 给出 `result.hits` 遍历示例",
+        "- 标注旧格式 `ids/metadatas/distances` 已废弃",
+        "#### Longcmd.py（scripts/）",
+        "- 新增 `SHELL = 'cmd' if os.name == 'nt' else 'bash'` 运行时检测",
+        "- Windows 用 `cmd /c \"COMMAND & echo %ERRORLEVEL% > EXITFILE\"`（语法正确）",
+        "#### AGENTS.md",
+        "- Memory System 下方新增 **搜索责任** 章节",
+        "- 明确三层搜索：原生 → 向量库 → 网络",
+        "- 强调 MEMORY.md 不含事件，事件在向量库",
+        "#### CODING_RULES.md",
+        "- 移除第 8 条「Skill 模块化拆分规范」",
+        "- 「所有脚本文件 UTF-8 with BOM」→「推荐 UTF-8 with BOM」",
+        "#### heartbeat_check.ps1",
+        "- `$ErrorActionPreference = 'Stop'` → `'Continue'`",
+        "#### memory_maintenance.py（首次手动执行）",
+        "- 运行结果：50 docs 检查完毕，无重复，质量全 OK",
+        "---",
+        "## 🎯 第二轮修复：工具 & 技能大扫除（21:30 ~ 22:50）",
+        "**触发：** 老板要求对工具和技能做全面评估，重新评估后按记忆系统时间线分批修复",
+        "### 第一批 — P0 核心",
+        "| 任务 | 状态 | 备注 |",
+        "|------|------|------|",
+        "| check_memory_health.py API 格式修复 | ✅ | `result['ids'][0]` → `result.get('hits', [])`，实测通过 |",
+        "| INDEX.md 重建 | ✅ | 58→59 个技能，按职能重分类 |",
+        "| longcmd.py | ❌ | 文件不存在，幽灵问题 |",
+        "| cleanup/consolidate_vector.py | ❌ | 子代理误报，实际用 Python client 标准格式 |",
+        "### 第二批 — Cron 错峰",
+        "| 变更 | 结果 |",
+        "|------|------|",
+        "| A1-覆盖率监控 01:30 → 01:35 | ✅ |",
+        "| B3-增量标记集成 01:30 → 01:40 | ✅ |",
+        "| A2/C2/memory-maintenance 不变 | — |",
+        "### 第三批 — P2 质量",
+        "| 变更 | 结果 |",
+        "|------|------|",
+        "| using-coze-cli 瘦身 27KB→23KB | ✅ 长样板移入 references/ |",
+        "| taskflow 补 CLI 调用 | ✅ 新增 8 个 openclaw 命令 |",
+        "| skill-creator 加入 skill_workshop | ✅ 新增工具集成表格+规则 |",
+        "| UTF-8 BOM（全 Python 脚本） | ❌ Python 3 不接受 BOM（SyntaxError），方案取消 |",
+        "### 决议",
+        "- MEMORY.md 只存运行规则，事件/任务清单不写入（老板明确要求）",
+        "- `available_skills` 全量注入由 OpenClaw 运行时控制，无法通过配置关闭",
+        "- 脚本 UTF-8 BOM 不适用于 Python 3",
+        "### 产出文件",
+        "- `memory/logs/2026-07-14.md`（本文件，追加此节）",
+        "- `memory/events/memory-system-audit-20260714.md`（事件记录，追加第二轮修复）",
+        "- `memory/skills/INDEX.md`（重建）",
+        "- `using-coze-cli/references/coze-cli-templates.md`（新建）"
+      ]
+    }
+  ],
+  "session_logs": [],
+  "event_files": [
+    {
+      "file": "cron-a1-coverage-monitor-setup-20260714.md",
+      "size": 1630
+    },
+    {
+      "file": "cron-a2-stale-cleanup-setup-20260714.md",
+      "size": 1194
+    },
+    {
+      "file": "cron-b1-cross-day-aggregator-setup-20260714.md",
+      "size": 1596
+    },
+    {
+      "file": "cron-b3-incremental-marker-setup-20260714.md",
+      "size": 1457
+    },
+    {
+      "file": "cron-c1-relation-mapper-setup-20260714.md",
+      "size": 1459
+    },
+    {
+      "file": "cron-c2-entity-extractor-setup-20260714.md",
+      "size": 1568
+    },
+    {
+      "file": "cron-d1-hit-rate-setup-20260714.md",
+      "size": 1544
+    },
+    {
+      "file": "cron-d3-monthly-health-report-setup-20260714.md",
+      "size": 1509
+    },
+    {
+      "file": "cron-memory-maintenance-setup-20260714.md",
+      "size": 1447
+    },
+    {
+      "file": "cron-unified-review-setup-20260714.md",
+      "size": 1849
+    },
+    {
+      "file": "memory-system-audit-20260714.md",
+      "size": 2322
+    },
+    {
+      "file": "project-rules-engine-features.md",
+      "size": 1227
+    },
+    {
+      "file": "README.md",
+      "size": 2567
+    },
+    {
+      "file": "session-auto-logger-deployment.md",
+      "size": 2437
+    },
+    {
+      "file": "skill-index-system.md",
+      "size": 693
+    },
+    {
+      "file": "向量DB崩溃根因与修复.md",
+      "size": 1714
+    },
+    {
+      "file": "浏览器实例-规则绑定.md",
+      "size": 1214
+    },
+    {
+      "file": "科技之火-规则建立.md",
+      "size": 602
+    },
+    {
+      "file": "科技之火-项目改名.md",
+      "size": 367
+    }
+  ]
+}

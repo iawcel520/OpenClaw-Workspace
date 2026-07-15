@@ -1,0 +1,20 @@
+记忆系统体检 session-auto-logger 修复
+向量库 ChromaDB API 格式 hits results
+心跳检查 向量DB健康 自愈重启
+OpenClaw Windows任务 开机启动顺序
+PowerShell 引号 编码 UTF-8 乱码
+技能索引 skill INDEX 自动维护
+project-rules-engine 上下文精简
+BGE embedding 768维 向量数据库
+unified-review 统一复盘 每日扫描
+memory-maintenance 去重 质量校验
+CODING_RULES 编码规则 脚本规范
+浏览器 profile user 登录态保持
+向量库分类 learning failure event skill decision
+子代理 sessions_spawn 架构师模式
+番茄草稿箱 豆包浏览器 启动脚本
+vector-db.py ChromaDB server
+memory_search 原生搜索 自动索引
+每日复盘 daily_review 精华提取
+向量库 metadata type subtype source date
+session-logs 会话日志 自动化

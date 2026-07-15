@@ -1,0 +1,166 @@
+# B1: 跨日记忆聚合任务
+
+共扫描到 50 条近期记忆，初步分为 50 个主题组。
+
+请按以下步骤执行：
+
+## 任务
+1. 分析每个主题组内的记忆，判断是否描述的是同一件事/同一项目/同一问题
+2. 如果是，聚合成一条「长期模式」记忆（用一句话概括核心 + 关键细节）
+3. 如果只是表面相关但本质不同，保持独立
+4. 输出聚合后的记忆列表
+
+## 输出格式（严格遵循）
+```
+AGGREGATED: 
+1. [聚合记忆文本] (来源: 日期1, 日期2, 日期3)
+2. [聚合记忆文本] (来源: 日期4, 日期5)
+...
+
+KEPT_INDEPENDENT: 
+1. [记忆ID] [简短原因]
+...
+```
+
+## 近期记忆数据
+
+*无多条目主题组*
+
+### 单条记忆（未进入分组）:
+  [40522859bf02] 2026-07-11 learning/feature: Active Memory插件可以在回复前自动搜索记忆并插入上下文。通过memory_search和memory_get工具，在用户消息到达后、主回复生成前，先跑一个阻塞子代理搜索相关记忆。推荐que
+  [66a0fdc7c4e0] 2026-07-11 decision/architecture: MEMORY.md定位：只存记忆系统运行规则，设为只读，不存储具体记忆事件。具体事件存到：日常记录→memory/YYYY-MM-DD.md，精华→向量库，会话日志→sessions/*.jsonl。
+  [bd32703c82b1] 2026-07-11 learning/: 当前值：未配置（走内置内存） | 用途：选择用哪个记忆插件的后端 | 可选值：`memory-core`（默认）、`memory-lancedb`、`"none"`（关闭） | 相关文档：docs/g
+  [a42926c0aa22] 2026-07-11 skill/understanding: OpenClaw原生记忆系统：Builtin SQLite引擎，混合搜索(BM25+BGE向量768d)。索引MEMORY.md+memory/*.md+sessions/*.jsonl。自动触发无需
+  [b84741c354b1] 2026-07-11 decision/workflow: daily_review定时任务：每天00:30(Asia/Shanghai)运行。读取昨日memory/YYYY-MM-DD.md，按标题关键词自动分类（failure/learning/skill
+  [0e6f0d3870ee] 2026-07-11 learning/: 用户要求：以后每个项目必须建立三个核心文件： | 1. **RULES.md** — 项目规则（技术栈、规范、红线） | 2. **DATA.md** — 项目数据（外部服务、数据结构、配置项） | 
+  [9cce732f60cc] 2026-07-11 failure/workflow: 两套记忆系统各有独立用途：原生记忆自动处理会话日志和日常记忆（被动搜索），私有向量库只存储精华内容如学习资料、失败经验、技能索引、特殊事件和重要决策（主动搜索）。搜索优先级：先原生记忆 → 再向量库 
+  [23c66c4a5b9f] 2026-07-11 skill/infrastructure: 私有向量数据库架构：ChromaDB持久化 + BAAI/bge-base-en-v1.5本地嵌入(768维)。API运行在http://127.0.0.1:8989。存储路径workspace/ve
+  [5c72c5b447f0] 2026-07-11 decision/architecture: 三层记忆搜索优先级决策：1) 原生记忆自动搜索（系统级，最优先，无条件信任）→ 2) 私有向量库主动搜索（原生无结果时调用API）→ 3) 网络搜索（本地均无结果时）。此决策否决了之前把所有日志都同步
+  [3f8b946c000f] 2026-07-11 learning/: **目标：** 我管编排 → doubao.js 生成章节 → fanqie.js 发布到番茄 | **技术栈：** Node.js + Playwright + Chrome CDP | **状态：
+  [d90f89998184] 2026-07-12 decision/plugin_capability: project-rules-engine 插件保留两个核心功能：1) 项目规则录入 — project_switch 工具切换项目，assemble() 阶段注入 RULES.md 到 systemP
+  [6c91da74867f] 2026-07-13 decision/监控策略-心跳告警分级: 2026-07-13 心跳告警策略更新决定：放弃之前所有组件统一的连续两次失败规则。向量DB改为核心组件一次异常立即告警（影响所有记忆搜索）。嵌入API/session-logs保留连续两次。新增重启
+  [a3b9139bebce] 2026-07-13 failure/服务崩溃-HF路径不匹配: 2026-07-13 向量DB崩溃根因：Scheduled Task以SYSTEM用户运行vector-db.py，HF缓存位于Administrator用户目录下（C:\\Users\\Admini
+  [72b4198f9d20] 2026-07-13 decision/plugin-design: project-rules-engine 插件改进 2026-07-13
+
+## 问题
+原插件 auto-bind 逻辑：只要 workspace 下有一个含 RULES.md 的目录，每轮对话自动注
+  [31e7cc384f0c] 2026-07-13 decision/plugin-design: enclaw.plugin.json 补上 contracts.tools=[project_switch]
+4. 重启 Gateway 生效
+
+## 关键决策
+- 意图检测不放插件层（插件不该理解对
+  [0feb55920d7f] 2026-07-14 skill/memory-cli: Memory CLI 命令。
+
+- openclaw memory status / --index / --fix
+- openclaw memory index（手动索引）
+- openclaw 
+  [7c9a1a3a20ed] 2026-07-14 event/maintenance: 2026-07-14 配置文件优化：AGENTS.md 五层架构精简（指向 MEMORY.md）、MEMORY.md 向量库 API 精简（指向 TOOLS.md）、TOOLS.md 占位示例清理。I
+  [0a8251cd3858] 2026-07-14 event/system_audit: 记忆系统全面体检（2026-07-14）：发现9个问题并全部修复。P0: session-auto-logger并发写入(appendFile→appendFileSync)+状态持久化(STATE_
+  [b935e48fd9c0] 2026-07-14 skill/browser-automation/checklist: 浏览器自动化任务开始前的自检清单：
+1. 需要看图/视频吗？（决定能不能拦截）
+2. 需要看窗口吗？（决定 headless）
+3. 有可以合并的操作吗？（减少 snapshot）
+4. 旧 tab 
+  [cc79c64eee84] 2026-07-14 skill/browser-automation/element-positioning: 浏览器自动化元素定位与智能等待：
+1.snapshot精准操作，避免语言描述的模糊性；
+2.智能等待优先用状态等待(检查元素/遮罩)，固定延时仅应急；
+3.翻页循环模板：检查"下一页"是否置灰→点击→
+  [cc3513039d1c] 2026-07-14 decision/upgrade_roadmap: 记忆系统第二阶段升级方向（2026-07-14 体检后制定）：
+
+A. 数据质量自动化
+A1-session-logs覆盖率监控：对比活跃会话数 vs 日志文件数，漏记自动告警
+A2-向量库陈旧清理：
+  [829599df1d59] 2026-07-14 skill/browser-automation/performance: 浏览器自动化操作提速核心原则：减少 snapshot↔act 循环次数。
+默认5步循环(snapshot→填→snapshot→点→snapshot→确认)可优化到2步：
+首步 snapshot 确认
+  [62557c6a8ee7] 2026-07-14 event/maintenance: 2026-07-14 向量库元数据规范修正：METADATA_SPEC.md 补全 timestamp / chunk / chunks_total 字段，与实际存储结构对齐。
+  [c68cd14ee700] 2026-07-14 event/maintenance: 2026-07-14 向量 DB 自愈：心跳检测向量 DB 失败后自动重启 OpenClawVectorDB 任务并复检，恢复成功静默通知，仍失败才告警人工。长耗时命令模板 scripts/longc
+  [b212e5d9a7d8] 2026-07-14 decision/browser-automation/tool-install-policy: 浏览器自动化工具安装原则：优先用原生命令组合（blockResources、slowly、headless）解决问题；遇到具体难以解决的性能问题再尝试安装额外工具。不要为"可能有用"乱装工具，每个额外
+  [60276f4bc88b] 2026-07-14 skill/browser-automation/performance: 浏览器自动化资源管理：不用看界面时开 headless 省 CPU/内存；
+操作完 tab 及时关闭避免进程堆积；避免全页截图只截交互区域。
+  [6bac62dbb1a2] 2026-07-14 skill/plugin-fix: session-auto-logger 插件修复方案：1) fs.promises.appendFile 改为 appendFileSync，消除并发append竞争；2) 新增 STATE_FILE
+  [007600c568ae] 2026-07-14 learning/tool-config: 工具配置 profiles（Gateway config-tools）。
+
+预设方案：minimal(仅 session_status) / coding(fs+runtime+web+session
+  [29e77b85fa96] 2026-07-14 skill/browser-automation/troubleshooting: 浏览器自动化故障排查速查：
+1.页面加载超15秒→navigate带blockResources或重试导航；
+2.按钮click无反应→scrollIntoView→hover→click，加slow
+  [d977d8aa064d] 2026-07-14 learning/skills-catalog: OpenClaw 60+ 内建技能（skills/ 目录），覆盖天气、GitHub、编码助手、任务流、Notion、meme 制作等。120+ 扩展/插件（providers、channels、too
+  [d9ae14028640] 2026-07-14 skill/resource-list: OpenClaw 常用资源清单。
+
+- 官方文档：docs.openclaw.ai/zh-CN
+- 官方网站：openclaw.ai
+- GitHub：github.com/openclaw/open
+  [4f9d98df1893] 2026-07-14 learning/providers: 支持的 AI 提供商（50+）。
+
+国内：DeepSeek、阿里百炼、火山引擎（豆包）、智谱（Z.AI/GLM）、Moonshot（Kimi）、Ollama 本地、LM Studio。
+国际：Anth
+  [4e35a80eb837] 2026-07-14 skill/browser-automation/anti-ban: 浏览器自动化防封禁最佳实践：
+1.每次act之间随机延迟800ms~2000ms模拟真人节奏；
+2.翻页间隔≥3秒避免高频刷屏；
+3.敏感信息(身份证/银行卡)不要明文发模型，用本地变量预存；
+4.遵
+  [004f2a350804] 2026-07-14 decision/upgrade_roadmap: 条query计算top-5命中率
+D2-记忆新鲜度评分：条目加last_accessed_ts，长期未命中降权
+D3-端到端体检报告：每月自动生成健康报告(覆盖率/冗余度/命中率/趋势)
+
+推荐优先级
+  [c1bcbb24bf60] 2026-07-14 skill/loading-priority: Skills 加载优先级（从高到低）。
+
+1. 工作区 Skills：<workspace>/skills
+2. 项目智能体 Skills：<workspace>/.agents/skills
+3. 
+  [2250edf0d049] 2026-07-14 skill/troubleshooting: 故障排查标准流水线。
+
+openclaw status → openclaw gateway status → openclaw logs --follow → openclaw doctor → o
+  [7232668d599d] 2026-07-14 skill/browser-automation/scenario-escalation: 浏览器自动化场景递进策略：先简后繁。
+单页面填表：profile=user+资源拦截+合并操作。
+多页面并行：加hook控制并发数，及时销毁tab。
+高风控高反爬：headless+slowly真人模
+  [d1f0683ba248] 2026-07-14 skill/condition-gating: Skills 条件门控（metadata.openclaw.requires）。
+
+- bins：PATH 中必须存在的二进制文件
+- anyBins：至少一个存在即可
+- env：环境变量必须存在
+
+  [5042e71192e7] 2026-07-14 learning/community: OpenClaw 社区发现。
+
+- Gateway 健康检查日志深度解读（liveness vs readiness 分离、jq 分析技巧）
+- Auto-Updater Skill：自动更新 Ope
+  [22100363794d] 2026-07-14 decision/cost-reference: OpenClaw 成本参考。
+
+| 方案 | 月费 |
+|------|------|
+| DeepSeek API | 5-30 元 |
+| Kimi API | 10-50 元 |
+| ChatP
+  [4a14c14d353c] 2026-07-14 skill/browser-automation/anti-detection: 我们使用 profile='user' 接管真实 Chrome，已有真人 Cookie 和浏览器指纹，
+一般不需要额外反检测插件。遇到按钮点不动时用 hover→click 模拟真人；
+输入被清时加 
+  [877bf836f060] 2026-07-14 skill/browser-automation/subagent-division: 浏览器自动化子Agent分工：策略层(主Agent)分析需求+整合结果，执行层(子Agent)纯网页操作。
+好处：1.子Agent用轻量模型省Token 2.主Agent不浪费Token在DOM解析上
+  [ed1c101e84e0] 2026-07-14 skill/browser-automation/performance: 浏览器自动化加载提速方法：navigate 时用 blockResources 拦截图片、媒体、广告、字体。
+适用场景：只看文字/按钮/填表。不适用：需要看图/看视频/截图对比。
+能显著减少页面加载等
+  [799f697f85a3] 2026-07-14 learning/plugin-ecosystem: OpenClaw 插件生态。
+
+- 核心保持精简，新能力优先通过 ClawHub 发布为插件
+- Code plugins：运行时深度扩展
+- Bundle-style plugins：打包稳定外部能
+  [84a0c92348c8] 2026-07-14 skill/browser-automation/scripting: 浏览器自动化固定流程脚本化：重复操作（登录、填表、发布）写成脚本缓存，逻辑判断交给AI，页面交互复用脚本。能减少AI重复解析DOM的Token消耗。
+  [422ac141d8de] 2026-07-14 learning/architecture: OpenClaw GitHub 源码架构分析。
+
+- Local-first Gateway 单一控制平面（sessions/channels/tools/events）
+- 23+ 通道支持（含 Q
+  [64cb02fee756] 2026-07-14 event/skill-share: 2026-07-14 编码/协作规范落地：退出码统一（0/1/2/124）、Skill 模块化拆分规范、Claude Code 长命令模式复用模板。
+  [f793ee3055af] 2026-07-14 skill/browser-automation/token-optimization: 浏览器自动化Token消耗控制：
+1.浏览器自动化是Token大户(DOM解析、截图视觉理解、反复重试)；
+2.浏览器Agent用轻量模型，纯网页操作(填表/点击)用轻量模型，复杂判断切强模型；
+3.
+  [5bd6b06f4e0e] 2026-07-14 learning/secrets: 密钥管理（SecretRef）。
+
+结构：{ source: env|file|exec, provider: default, id }。运行时用 oc-sent-v1-... 哨兵值占位符替代明文
+  [db67f21471be] 2026-07-14 skill/gateway-ops: Gateway 运维命令集。
+
+- openclaw gateway / --port / --verbose / --force
+- openclaw gateway status / --deep

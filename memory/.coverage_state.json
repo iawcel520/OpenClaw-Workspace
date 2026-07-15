@@ -1,0 +1,18 @@
+{
+  "check_time": "2026-07-15T01:35:07.297446",
+  "session_logs": {
+    "today": "2026-07-15",
+    "today_logs_count": 0,
+    "total_logs": 25,
+    "today_files": []
+  },
+  "vector_db": {
+    "date": "2026-07-15",
+    "today_new_entries": 0,
+    "total": 50
+  },
+  "alerts": [
+    "⚠️ 今日无 session-log 新文件（可能会话未启动或插件未写入）",
+    "⚠️ 今日向量库无新增条目（可能统一复盘未执行）"
+  ]
+}

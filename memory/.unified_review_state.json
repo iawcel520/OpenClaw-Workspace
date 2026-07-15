@@ -1,0 +1,16 @@
+{
+  "date": "2026-07-14",
+  "processed_at": "2026-07-15T00:52:00+08:00",
+  "total_events": 1,
+  "session_logs_scanned": 2,
+  "extracted_items": 10,
+  "vector_stored": 10,
+  "duplicates_skipped": 0,
+  "categories": {
+    "learning": 2,
+    "failure": 3,
+    "decision": 3,
+    "event": 2,
+    "skill": 0
+  }
+}
